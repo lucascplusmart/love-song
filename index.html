@@ -95,132 +95,72 @@
       opacity: 0;
       overflow: hidden;
       pointer-events: none;
-    }
-
-    /* Player de Música Customizado (Vinil Giratório) */
-    .music-player-widget {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 100;
-      background: rgba(13, 8, 19, 0.85);
-      border: 1px solid var(--glass-border);
-      border-radius: 50px;
-      padding: 6px 16px 6px 6px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       transition: all 0.3s ease;
-      opacity: 0;
-      transform: translateY(-20px);
-      pointer-events: none;
     }
 
-    .music-player-widget.visible {
+    /* Quando quisermos mostrar o player embutido como caixa pequena no canto superior direito */
+    #yt-player-container.visible {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 320px;
+      height: 200px;
       opacity: 1;
-      transform: translateY(0);
-      pointer-events: all;
-    }
-
-    .vinyl-disk {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #333 30%, #111 70%, #000 100%);
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid #444;
-      animation: spin 6s linear infinite;
-      animation-play-state: paused;
-      box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.2);
-    }
-
-    .vinyl-disk::before {
-      content: '';
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--primary);
-      position: absolute;
-      border: 2px solid #000;
-    }
-
-    .vinyl-disk.playing {
-      animation-play-state: running;
-    }
-
-    .music-controls {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .music-title {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      max-width: 110px;
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+      pointer-events: auto;
+      margin: 0;
+      display: block;
+      z-index: 220;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background: rgba(0,0,0,0.35);
     }
 
-    .music-btn-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .play-pause-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
+    /* Overlay dentro da caixa do player: botão play e ações */
+    #yt-player-container .yt-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
-      transition: transform 0.2s ease, color 0.2s ease;
+      z-index: 230;
+      pointer-events: auto;
     }
 
-    .play-pause-btn:hover {
-      transform: scale(1.15);
-      color: var(--primary);
-    }
-
-    .volume-slider-container {
+    #yt-player-container .yt-overlay .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
       display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
     }
 
-    .volume-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 50px;
-      height: 3px;
-      border-radius: 2px;
-      background: #444;
-      outline: none;
-      cursor: pointer;
+    #yt-player-container .yt-controls {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      display: flex;
+      gap: 6px;
+      z-index: 240;
     }
 
-    .volume-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
+    #yt-player-container .yt-controls button {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
       cursor: pointer;
+      font-size: 12px;
     }
+
+    /* Player de música removido: usamos somente o embed do YouTube */
 
     /* Telas Individuais */
     .screen {
@@ -665,31 +605,7 @@
   </div>
 
   <!-- Player Widget Premium Visível (Flutuante no Canto) -->
-  <div class="music-player-widget" id="music-widget">
-    <div class="vinyl-disk" id="vinyl"></div>
-    <div class="music-controls">
-      <span class="music-title">Mudando de Assunto</span>
-      <div class="music-btn-row">
-        <button class="play-pause-btn" id="play-pause-btn" title="Play/Pause">
-          <!-- Ícone Play (SVG) -->
-          <svg id="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          <!-- Ícone Pause (SVG) -->
-          <svg id="pause-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-          </svg>
-        </button>
-        <div class="volume-slider-container">
-          <!-- Ícone Volume (SVG) -->
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-muted);">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
-          </svg>
-          <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- O player flutuante foi removido; usamos apenas o embed do YouTube -->
 
   <!-- Container de Telas do App (Glassmorphism) -->
   <div class="app-container">
@@ -867,12 +783,7 @@
     const btnNo = document.getElementById('btn-no');
     const btnWhatsapp = document.getElementById('btn-whatsapp');
 
-    const musicWidget = document.getElementById('music-widget');
-    const vinyl = document.getElementById('vinyl');
-    const playPauseBtn = document.getElementById('play-pause-btn');
-    const playIcon = document.getElementById('play-icon');
-    const pauseIcon = document.getElementById('pause-icon');
-    const volumeSlider = document.getElementById('volume-slider');
+    // Music widget removed; no DOM refs needed
 
     const gameArea = document.getElementById('game-canvas-area');
     const basket = document.getElementById('basket');
@@ -1010,58 +921,100 @@
     }
     animateBackground();
 
-    // ================= INTEGRACÃO DA API DO YOUTUBE =================
-    // Carrega dinamicamente o script da API do YouTube
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    // ================= EMBED SIMPLES DO YOUTUBE (IFRAME) =================
+    // Uso simples: criamos um iframe visível que pode autoplay após interação do usuário.
+    const VIDEO_ID = 'Yi4MQecGdfA';
+    let ytIframe = null;
 
-    let ytPlayer;
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('yt-player', {
-        height: '0',
-        width: '0',
-        videoId: 'Nn1-32v7p8M', // ID do clipe oficial de "Mudando de Assunto"
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          rel: 0,
-          showinfo: 0,
-          origin: window.location.origin
-        },
-        events: {
-          'onReady': onPlayerReady,
-          'onStateChange': onPlayerStateChange,
-          'onError': onPlayerError
-        }
-      });
-    };
+    function createYouTubeIframe(autoPlay = false) {
+      const container = document.getElementById('yt-player-container');
+      // se já existe overlay, não recriar
+      let overlay = container.querySelector('.yt-overlay');
+      let controls = container.querySelector('.yt-controls');
+      if (!ytIframe) {
+        ytIframe = document.createElement('iframe');
+        ytIframe.id = 'video-iframe';
+        ytIframe.width = '100%';
+        ytIframe.style.width = '100%';
+        ytIframe.style.height = '100%';
+        ytIframe.style.display = 'block';
+        ytIframe.style.margin = '0';
+        ytIframe.frameBorder = '0';
+        // Sem restrições de sandbox para carregar vídeos oficiais que exigem cookies/local storage e verificação de origem do YouTube
+        ytIframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        ytIframe.setAttribute('allowfullscreen', 'true');
+        ytIframe.style.borderRadius = '8px';
+        container.appendChild(ytIframe);
+      }
 
-    function onPlayerReady(event) {
-      ytPlayerReady = true;
-      ytPlayer.setVolume(70);
-      console.log("YouTube Player pronto para rodar.");
-    }
+      // criar overlay de play/controles se não existir
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'yt-overlay';
 
-    function onPlayerStateChange(event) {
-      // Estado PLAYING = 1, PAUSED = 2, BUFFERING = 3
-      if (event.data === YT.PlayerState.PLAYING) {
+        const btnPlay = document.createElement('div');
+        btnPlay.className = 'btn-play';
+        btnPlay.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+        overlay.appendChild(btnPlay);
+
+        btnPlay.addEventListener('click', () => {
+          // Usando youtube.com padrão para evitar restrições de bloqueio de reprodução do nocookie
+          ytIframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+          overlay.style.display = 'none';
+          musicPlaying = true;
+          updateMusicUI(true);
+        });
+
+        container.appendChild(overlay);
+      }
+
+      // Definir src e gerenciar exibição do overlay baseado no autoplay
+      if (autoPlay) {
+        ytIframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+        overlay.style.display = 'none';
         musicPlaying = true;
         updateMusicUI(true);
       } else {
-        musicPlaying = false;
-        updateMusicUI(false);
+        ytIframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?enablejsapi=1&playsinline=1`;
+        overlay.style.display = 'flex';
       }
+
+      if (!controls) {
+        controls = document.createElement('div');
+        controls.className = 'yt-controls';
+
+        const btnOpen = document.createElement('button');
+        btnOpen.textContent = 'Abrir';
+        btnOpen.title = 'Abrir no YouTube';
+        btnOpen.addEventListener('click', () => {
+          window.open(`https://www.youtube.com/watch?v=${VIDEO_ID}`, '_blank');
+        });
+        controls.appendChild(btnOpen);
+
+        const btnClose = document.createElement('button');
+        btnClose.textContent = 'Fechar';
+        btnClose.title = 'Fechar vídeo';
+        btnClose.addEventListener('click', () => {
+          destroyYouTubeIframe();
+        });
+        controls.appendChild(btnClose);
+
+        container.appendChild(controls);
+      }
+
+      container.classList.add('visible');
     }
 
-    function onPlayerError(e) {
-      console.log("Erro no YouTube Player (Direitos autorais ou restrição de domínio). Ativando fallback de áudio local se houver.");
-      // Se falhar a API do YouTube, o usuário pode opcionalmente colocar um arquivo 'music.mp3' na mesma pasta.
-      setupLocalAudioFallback();
+    function destroyYouTubeIframe() {
+      if (!ytIframe) return;
+      // removendo src interrompe o vídeo
+      ytIframe.src = '';
+      ytIframe.remove();
+      ytIframe = null;
+      const container = document.getElementById('yt-player-container');
+      container.classList.remove('visible');
+      musicPlaying = false;
+      updateMusicUI(false);
     }
 
     // Fallback de Áudio Local caso o YouTube seja bloqueado
@@ -1082,64 +1035,58 @@
     }
 
     function playMusic() {
-      if (localAudio) {
-        localAudio.play().catch(err => console.log("Erro de autoplay local", err));
-      } else if (ytPlayerReady && ytPlayer) {
-        try {
-          ytPlayer.playVideo();
-        } catch (e) {
-          console.log("Falha no play do YT, ativando fallback local", e);
-          setupLocalAudioFallback();
-          localAudio.play().catch(err => console.log(err));
+      // Se estamos usando o iframe simples, deixe o iframe cuidar do autoplay
+      if (typeof ytIframe !== 'undefined' && ytIframe) {
+        if (!ytIframe.src) {
+          createYouTubeIframe(true);
         }
-      } else {
-        // Se ainda não carregou a API, ativa fallback
-        setupLocalAudioFallback();
-        localAudio.play().catch(err => console.log(err));
+        return;
       }
+
+      if (localAudio) {
+        localAudio.play().catch(err => console.log('Erro de autoplay local', err));
+        return;
+      }
+
+      // Sem iframe nem localAudio, tenta configurar fallback local
+      setupLocalAudioFallback();
+      if (localAudio) localAudio.play().catch(err => console.log(err));
     }
 
     function pauseMusic() {
+      // Se estiver usando iframe, remover a src pausa/para o vídeo
+      if (typeof ytIframe !== 'undefined' && ytIframe) {
+        // remover src interrompe a reprodução
+        ytIframe.src = '';
+        musicPlaying = false;
+        updateMusicUI(false);
+        return;
+      }
+
       if (localAudio) {
         localAudio.pause();
-      } else if (ytPlayer && ytPlayerReady) {
-        ytPlayer.pauseVideo();
+        return;
       }
     }
 
     function setMusicVolume(vol) {
       if (localAudio) {
         localAudio.volume = vol / 100;
-      } else if (ytPlayer && ytPlayerReady) {
-        ytPlayer.setVolume(vol);
+        return;
       }
+
+      // Não é possível controlar volume de um iframe embed do Youtube sem API.
+      // Opcional: informar ao usuário.
+      console.log('Volume control only applies to local audio when using iframe embed.');
     }
 
-    // Sincronizar UI do Player com Estado
+    // UI update stub (player widget removed)
     function updateMusicUI(isPlaying) {
-      if (isPlaying) {
-        vinyl.classList.add('playing');
-        playIcon.style.display = 'none';
-        pauseIcon.style.display = 'block';
-      } else {
-        vinyl.classList.remove('playing');
-        playIcon.style.display = 'block';
-        pauseIcon.style.display = 'none';
-      }
+      // no-op: visual player was removed, audio handled by iframe/local fallback
     }
 
     // Controles do Widget de Música
-    playPauseBtn.addEventListener('click', () => {
-      if (musicPlaying) {
-        pauseMusic();
-      } else {
-        playMusic();
-      }
-    });
-
-    volumeSlider.addEventListener('input', (e) => {
-      setMusicVolume(e.target.value);
-    });
+    // Player widget removed: play/pause handled by iframe creation and local fallback
 
     // ================= LÓGICA DE TRANSIÇÃO DE TELAS =================
     function changeScreen(screenId) {
@@ -1162,9 +1109,8 @@
 
     // Botão de Entrada da Introdução
     btnStart.addEventListener('click', () => {
-      // Inicia música ( Browsers modernos permitem após interação física )
-      playMusic();
-      musicWidget.classList.add('visible');
+      // Cria um iframe do YouTube e inicia reprodução automática (interação do usuário)
+      createYouTubeIframe(true);
 
       // Muda para a tela do Jogo
       changeScreen('screen-game');
@@ -1527,7 +1473,7 @@
 
     // ================= ENVIAR LINK DIRETAMENTE NO WHATSAPP =================
     btnWhatsapp.addEventListener('click', () => {
-      const baseText = "Eu te desculpo sim, meu amor! ❤️ O site que você fez ficou a coisa mais linda do mundo! 🥰 Vamos ficar bem!";
+      const baseText = "";
       const encodedText = encodeURIComponent(baseText);
       const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMERO}&text=${encodedText}`;
       window.open(whatsappUrl, '_blank');
